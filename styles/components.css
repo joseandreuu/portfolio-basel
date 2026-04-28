@@ -1,0 +1,270 @@
+/* Navigation Pill */
+.nav-pill-wrapper {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 95%;
+  max-width: 900px;
+  pointer-events: none;
+}
+.nav-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+}
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  padding-right: 1rem;
+  border-right: 1px solid var(--border-subtle);
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  padding-left: 1rem;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+/* Buttons */
+.cmd-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  cursor: none;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cmd-btn::before { content: '>'; color: var(--accent-cyan); }
+.cmd-btn:hover {
+  background: var(--bg-panel-hover);
+  border-color: var(--border-highlight);
+  transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+}
+.hero-left { max-width: 650px; }
+.hero-ctas { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+
+/* Orbital System (Hero Right) */
+.hero-right {
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#orbital-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+.orbital-dom-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.orbital-node {
+  position: absolute;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  pointer-events: auto;
+  cursor: none;
+  transform: translate(-50%, -50%);
+  transition: border-color var(--transition-fast);
+}
+.orbital-node:hover {
+  border-color: var(--accent-cyan);
+  z-index: 10 !important;
+}
+.node-desc {
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+  width: 200px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-highlight);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+  text-align: center;
+}
+.orbital-node:hover .node-desc { opacity: 1; }
+.node-center { background: rgba(0,240,255,0.05); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 1rem 1.5rem; font-size: 0.85rem; }
+
+/* 01. Profile */
+.profile-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; margin-top: 2rem; }
+.identity-panel { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.id-row { display: flex; flex-direction: column; gap: 0.25rem; }
+.id-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+.id-value { font-size: 1rem; color: var(--text-primary); font-weight: 500; }
+
+/* 02. The Four Layers */
+.layers-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.layer-item { padding: 2.5rem; display: flex; flex-direction: column; }
+.layer-item.layer-optional { grid-column: span 2; border: 1px dashed var(--border-subtle); background: transparent; }
+.layer-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; }
+.layer-header h3 { margin: 0.5rem 0; }
+.layer-insight { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan); font-style: italic; }
+
+/* 03. Selected Systems (Asymmetric Grid) */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.case-card { padding: 2.5rem; display: flex; flex-direction: column; position: relative; overflow: hidden; cursor: none; }
+.case-large { grid-column: span 12; border: 1px solid var(--border-highlight); }
+.case-medium { grid-column: span 6; }
+.case-small { grid-column: span 4; padding: 1.5rem; }
+.case-header { margin-bottom: 1rem; }
+.case-summary { font-size: 1.1rem; color: var(--text-primary); margin-bottom: 1.5rem; }
+.case-expandable { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; opacity: 0; }
+.case-card:hover .case-expandable { max-height: 500px; opacity: 1; margin-bottom: 1.5rem; }
+.case-block { margin-bottom: 1.5rem; }
+.case-block:last-child { margin-bottom: 0; }
+.case-block p { font-size: 0.95rem; margin-bottom: 0; }
+.sys-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+/* 04. Aether Lab (Cinematic) */
+.cinematic-section {
+  padding: var(--spacing-xl) 0;
+  background: radial-gradient(circle at 50% 50%, rgba(112, 0, 255, 0.05) 0%, transparent 80%);
+  border-top: 1px solid var(--border-highlight);
+  border-bottom: 1px solid var(--border-highlight);
+}
+.aether-hero { margin-bottom: 4rem; }
+.aether-visual-container {
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  border: 1px solid var(--accent-violet);
+  background: #020202;
+}
+.aether-wave {
+  position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: wave 3s infinite linear;
+}
+@keyframes wave { 0% { opacity: 0.5; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(15); } 100% { opacity: 0.5; transform: scaleY(1); } }
+.aether-threshold-line {
+  position: absolute; top: 20%; left: 0; width: 100%; height: 1px;
+  border-top: 1px dashed var(--accent-violet);
+}
+.aether-ehi-indicator {
+  position: absolute; top: 1rem; right: 1rem;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary);
+}
+.aether-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.aether-box { padding: 2rem; border-left: 2px solid var(--border-subtle); }
+
+/* 05. Amarsa Flow */
+.amarsa-flow { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.flow-node {
+  padding: 0.75rem 2rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: 0.85rem; text-align: center; width: 200px;
+}
+.flow-arrow { color: var(--accent-cyan); font-family: var(--font-mono); }
+.highlight-node { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0,240,255,0.05); }
+
+/* 06. Cyber Map */
+.cyber-map { padding: 3rem; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.cyber-nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+.cyber-node { padding: 1.5rem; text-align: center; border-top: 2px solid var(--accent-violet); }
+.cyber-flow-line { text-align: center; padding-top: 2rem; border-top: 1px dashed var(--border-subtle); }
+.flow-steps { font-family: var(--font-mono); font-size: 0.9rem; margin-top: 1rem; letter-spacing: 0.05em; word-spacing: 0.2em; }
+
+/* 07. Metrics Dashboard */
+.metrics-dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.metric-card { padding: 2.5rem 1.5rem; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.metric-value { font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
+.metric-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; }
+
+/* 08. Skill Constellation */
+.constellation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.constellation-cluster { padding: 2rem; }
+.constellation-cluster .mono-label { display: block; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; }
+
+/* 09. Timeline */
+.timeline-dynamic { border-left: 1px solid var(--border-highlight); margin-left: 10px; padding-left: 2rem; }
+.timeline-node { position: relative; margin-bottom: 3rem; }
+.timeline-node:last-child { margin-bottom: 0; }
+.node-dot { position: absolute; left: -2.35rem; top: 0.25rem; width: 10px; height: 10px; background: var(--text-muted); border-radius: 50%; }
+.node-pulse { position: absolute; left: -2.35rem; top: 0.25rem; width: 10px; height: 10px; background: var(--accent-cyan); border-radius: 50%; box-shadow: 0 0 10px var(--accent-cyan); animation: pulse 2s infinite; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-left { margin: 0 auto; }
+  .hero-ctas { justify-content: center; }
+  .profile-grid, .layers-container, .cyber-nodes { grid-template-columns: 1fr; }
+  .editorial-grid { grid-template-columns: 1fr; }
+  .case-large, .case-medium, .case-small { grid-column: span 1; }
+  .aether-grid { grid-template-columns: 1fr; }
+  .metrics-dashboard, .constellation-grid { grid-template-columns: 1fr; }
+  .metric-card[style*="grid-column"] { grid-column: span 1 !important; }
+  .nav-links { display: none; }
+}
