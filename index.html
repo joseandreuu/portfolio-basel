@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="lenis">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,637 +10,512 @@
     <link rel="stylesheet" href="styles/components.css">
 </head>
 <body>
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="preloader-content">
-            <span class="mono-label">Initializing System...</span>
-            <div class="loading-bar"><div class="loading-progress"></div></div>
-        </div>
-    </div>
-
     <!-- Custom Cursor -->
-    <div id="cursor-glow"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
 
     <!-- Scroll Progress -->
     <div id="scroll-progress-container">
         <div id="scroll-progress"></div>
     </div>
 
-    <!-- Background Elements -->
-    <div class="bg-grid"></div>
-    <div class="bg-gradient bg-gradient-1"></div>
-    <div class="bg-gradient bg-gradient-2"></div>
-    
-    <!-- Floating Labels -->
-    <div class="floating-bg-labels">
-        <span class="bg-label" style="top: 15%; left: 10%;">sys.init(growth)</span>
-        <span class="bg-label" style="top: 40%; right: 15%;">aether_protocol: active</span>
-        <span class="bg-label" style="bottom: 25%; left: 20%;">B2B_positioning</span>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <span class="mono-label">Initializing Command Center</span>
+            <div class="loading-bar"><div class="loading-progress" id="load-prog"></div></div>
+            <span class="mono-label" style="font-size: 0.6rem; color: var(--text-muted);" id="load-text">0%</span>
+        </div>
     </div>
 
-    <!-- Navigation Pill -->
-    <div class="nav-pill-wrapper gs-reveal">
+    <!-- Background Elements -->
+    <div class="grid-lines"></div>
+    <div class="bg-gradient bg-grad-cyan"></div>
+    <div class="bg-gradient bg-grad-violet"></div>
+
+    <!-- Floating Navigation Pill -->
+    <div class="nav-pill-wrapper fade-up">
         <nav class="nav-pill">
             <div class="nav-status">
                 <div class="status-dot"></div>
-                Available for Basel / Switzerland opportunities
+                <span>Spain ↔ Switzerland</span>
             </div>
             <div class="nav-links">
-                <a href="#profile">Profile</a>
-                <a href="#layers">Layers</a>
-                <a href="#work">Work</a>
-                <a href="#aether">Aether</a>
-                <a href="#amarsa">Amarsa</a>
-                <a href="#stack">Stack</a>
-                <a href="#timeline">Timeline</a>
-                <a href="#contact">Contact</a>
+                <a href="#profile" data-hover="true">Profile</a>
+                <a href="#layers" data-hover="true">Layers</a>
+                <a href="#work" data-hover="true">Work</a>
+                <a href="#aether" data-hover="true">Aether</a>
+                <a href="#stack" data-hover="true">Stack</a>
+            </div>
+            <div class="nav-status" style="border:none;">
+                <span class="text-cyan">Available for Basel</span>
             </div>
         </nav>
     </div>
 
-    <!-- Hero Section -->
+    <!-- HERO: Signal Command Interface -->
     <section class="hero container" id="hero">
-        <div class="hero-left">
-            <span class="hero-name gs-reveal" style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--text-primary);">Jose Sánchez Andreu</span>
-            <span class="mono-label gs-reveal" style="display: block; margin-top: 0.25rem; margin-bottom: 2rem;">Digital Growth / Product Strategy / Deep-Tech Systems</span>
-            
-            <h1 class="hero-title gs-reveal text-gradient" style="line-height: 1.1; margin-bottom: 1.5rem;">I turn complex technology into clear digital systems.</h1>
-            
-            <p class="gs-reveal" style="color: var(--text-secondary); max-width: 550px;">Web development, growth intelligence, cybersecurity positioning, business operations and signal intelligence — built for serious technology products.</p>
-            
-            <div class="hero-ctas gs-reveal">
-                <a href="#layers" class="cmd-btn btn-magnetic">Explore the system</a>
-                <a href="#work" class="cmd-btn btn-outline btn-magnetic" style="background: var(--bg-panel); border-color: var(--border-highlight);">View selected work</a>
-                <a href="#" class="cmd-btn btn-outline btn-magnetic">Download CV</a>
-            </div>
-        </div>
-        
-        <div class="hero-right gs-reveal">
-            <canvas id="orbital-canvas"></canvas>
-            <div class="orbital-dom-layer" id="orbital-dom">
-                <!-- Nodes injected by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 01. Operating Profile -->
-    <section class="section" id="profile">
-        <div class="container">
-            <span class="mono-label gs-reveal">01 // Operating Profile</span>
-            <div class="profile-grid">
-                <div class="profile-text">
-                    <h2 class="gs-reveal" style="margin-bottom: 2rem; max-width: 20ch; line-height: 1.1;">I operate between technical execution, business strategy and complex technology.</h2>
-                    <p class="gs-reveal">I’m Jose Sánchez Andreu, a multidisciplinary digital operator working across web development, growth systems, product positioning, business operations and applied deep-tech research.</p>
-                    <p class="gs-reveal">My work has moved from building and deploying business websites to shaping the digital presence of cybersecurity products, designing analytics and growth documentation, supporting operational improvements in a traditional business, and developing Aether Signal Intelligence — an independent research and product exploration around zero-shot anomaly detection for industrial signals.</p>
-                    <p class="gs-reveal" style="color: var(--text-primary); font-weight: 500;">I’m especially useful where a product, company or technical idea is complex but needs to become understandable, credible and commercially useful.</p>
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-super fade-up">
+                    <span class="mono-label">Jose Sánchez Andreu</span>
+                    <span class="mono-label text-cyan">Digital Growth / Product Strategy / Deep-Tech Systems</span>
                 </div>
                 
-                <div class="identity-panel glass-panel gs-reveal">
-                    <span class="mono-label" style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; margin-bottom: 0.5rem; display: block;">System Identity Panel</span>
-                    <div class="id-row">
-                        <span class="id-label">Location</span>
-                        <span class="id-value">Spain / Switzerland</span>
+                <h1 class="split-text">I turn complex technology into clear digital systems.</h1>
+                
+                <p class="fade-up" style="animation-delay: 0.2s;">
+                    Web development, growth intelligence, cybersecurity positioning, business operations and signal intelligence — built for serious technology products.
+                </p>
+                
+                <div class="hero-ctas fade-up" style="animation-delay: 0.4s;">
+                    <a href="#layers" class="cmd-btn cmd-btn-primary" data-hover="true">Explore the system</a>
+                    <a href="#work" class="cmd-btn" data-hover="true">View selected work</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual fade-up" style="animation-delay: 0.3s;">
+                <!-- Operator ID Card -->
+                <div class="id-card-wrapper" id="id-card-3d">
+                    <div class="id-card">
+                        <div class="id-card-overlay"></div>
+                        <div class="id-card-scanline"></div>
+                        <div class="id-card-image">
+                            <!-- In a real scenario, an img tag goes here -->
+                        </div>
+                        <div class="id-card-meta">
+                            <div class="id-meta-item">
+                                <span class="id-meta-label">ID / Profile</span>
+                                <span class="id-meta-value">Operator</span>
+                            </div>
+                            <div class="id-meta-item">
+                                <span class="id-meta-label">Location</span>
+                                <span class="id-meta-value">ESP ↔ CHE</span>
+                            </div>
+                            <div class="id-meta-item">
+                                <span class="id-meta-label">Domains</span>
+                                <span class="id-meta-value text-cyan">Growth / Web / Deep-Tech</span>
+                            </div>
+                            <div class="id-meta-item">
+                                <span class="id-meta-label">Status</span>
+                                <span class="id-meta-value">Available for Basel</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="id-row">
-                        <span class="id-label">Current Direction</span>
-                        <span class="id-value text-gradient">Basel / Switzerland opportunities</span>
+                </div>
+            </div>
+        </div>
+        <!-- Background Canvas for Orbital Nodes -->
+        <canvas id="hero-canvas"></canvas>
+    </section>
+
+    <!-- 01. OPERATING PROFILE -->
+    <section class="section profile-section" id="profile">
+        <div class="container">
+            <div class="profile-header">
+                <span class="mono-label">01 // Operating Profile</span>
+            </div>
+            <div class="profile-split">
+                <div class="profile-left">
+                    <h2 class="profile-statement split-text">I operate between technical execution, business strategy and complex technology.</h2>
+                    <div class="profile-body fade-up">
+                        <p>I’m Jose Sánchez Andreu, a multidisciplinary digital operator working across web development, growth systems, product positioning, business operations and applied deep-tech research.</p>
+                        <p>My work has moved from building and deploying business websites to shaping the digital presence of cybersecurity products, designing analytics and growth documentation, supporting operational improvements in a traditional business, and developing Aether Signal Intelligence — an independent research and product exploration around zero-shot anomaly detection for industrial signals.</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">I’m especially useful where a product, company or technical idea is complex but needs to become understandable, credible and commercially useful.</p>
                     </div>
-                    <div class="id-row">
-                        <span class="id-label">Core Edge</span>
-                        <span class="id-value">Technical-to-business translation</span>
-                    </div>
-                    <div class="id-row">
-                        <span class="id-label">Main Domains</span>
-                        <span class="id-value" style="font-size: 0.85rem;">Growth, Web Systems, Cybersecurity, Business Operations, Deep-Tech</span>
-                    </div>
-                    <div class="id-row">
-                        <span class="id-label">Profile Type</span>
-                        <span class="id-value mono-highlight" style="font-family: var(--font-mono); font-size: 0.85rem;">Builder / Operator / Strategist</span>
+                </div>
+                <div class="profile-right fade-up">
+                    <div class="proof-tiles">
+                        <div class="proof-tile glass-panel">
+                            <span class="proof-number">01</span>
+                            <p>Built and improved business/product websites</p>
+                        </div>
+                        <div class="proof-tile glass-panel">
+                            <span class="proof-number">02</span>
+                            <p>Positioned cybersecurity products</p>
+                        </div>
+                        <div class="proof-tile glass-panel">
+                            <span class="proof-number">03</span>
+                            <p>Developed independent deep-tech signal intelligence work</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 02. The Four Operating Layers -->
+    <!-- 02. THE OPERATING LAYERS -->
     <section class="section" id="layers">
         <div class="container">
-            <span class="mono-label gs-reveal">02 // The Four Operating Layers</span>
-            <h2 class="gs-reveal" style="margin-bottom: 3rem;">Operational Focus</h2>
+            <div class="layers-header fade-up">
+                <span class="mono-label">02 // The Operating Layers</span>
+                <h2 class="split-text">A layered approach to complex systems.</h2>
+            </div>
             
-            <div class="layers-container">
-                <div class="layer-item glass-panel gs-reveal">
-                    <div class="layer-header">
-                        <span class="mono-label mono-highlight">Layer 1</span>
+            <div class="layers-list">
+                <div class="layer-row fade-up">
+                    <div class="layer-num">L1</div>
+                    <div class="layer-title">
                         <h3>Growth Intelligence</h3>
-                        <p class="layer-insight">“I read digital signals and turn them into decisions.”</p>
+                        <div class="layer-insight">“I read digital signals and turn them into decisions.”</div>
                     </div>
                     <div class="layer-details">
                         <p>GA4, Search Console, SEO, acquisition analysis, conversion tracking, channel performance, landing page optimization, dashboards and funnel thinking.</p>
                     </div>
                 </div>
-
-                <div class="layer-item glass-panel gs-reveal">
-                    <div class="layer-header">
-                        <span class="mono-label mono-highlight">Layer 2</span>
+                
+                <div class="layer-row fade-up">
+                    <div class="layer-num">L2</div>
+                    <div class="layer-title">
                         <h3>Web Systems</h3>
-                        <p class="layer-insight">“I build the digital infrastructure that makes products visible and usable.”</p>
+                        <div class="layer-insight">“I build the digital infrastructure that makes products visible and usable.”</div>
                     </div>
                     <div class="layer-details">
                         <p>Landing pages, product websites, Next.js, Vercel, multilingual structures, forms, cookie consent systems, SEO foundations, technical documentation and deployment workflows.</p>
                     </div>
                 </div>
 
-                <div class="layer-item glass-panel gs-reveal">
-                    <div class="layer-header">
-                        <span class="mono-label mono-highlight">Layer 3</span>
+                <div class="layer-row fade-up">
+                    <div class="layer-num">L3</div>
+                    <div class="layer-title">
                         <h3>Product Positioning</h3>
-                        <p class="layer-insight">“I translate complex technology into clear commercial narratives.”</p>
+                        <div class="layer-insight">“I translate complex technology into clear commercial narratives.”</div>
                     </div>
                     <div class="layer-details">
                         <p>B2B messaging, cybersecurity positioning, sales decks, one-pagers, technical storytelling, ICP thinking, compliance-oriented narratives and go-to-market logic.</p>
                     </div>
                 </div>
 
-                <div class="layer-item glass-panel gs-reveal">
-                    <div class="layer-header">
-                        <span class="mono-label mono-highlight">Layer 4</span>
-                        <h3>Deep-Tech Signal Intelligence</h3>
-                        <p class="layer-insight">“I explore how physical signals can become auditable intelligence.”</p>
-                    </div>
-                    <div class="layer-details">
-                        <p>Aether Signal Intelligence, anomaly detection, industrial vibration, Elastic Health Index, zero-shot validation, physics-informed AI, dataset validation and research-to-product translation.</p>
-                    </div>
-                </div>
-
-                <div class="layer-item glass-panel gs-reveal layer-optional">
-                    <div class="layer-header">
-                        <span class="mono-label mono-highlight" style="color: var(--text-secondary);">Layer 5 (Operations)</span>
+                <div class="layer-row fade-up">
+                    <div class="layer-num">L4</div>
+                    <div class="layer-title">
                         <h3>Business Operations</h3>
-                        <p class="layer-insight">“I understand the operational reality behind digital systems.”</p>
+                        <div class="layer-insight">“I understand the operational reality behind digital systems.”</div>
                     </div>
                     <div class="layer-details">
                         <p>Supplier logic, product catalog structure, traditional business digitalization, cost awareness, customer-facing business and practical coordination.</p>
                     </div>
                 </div>
+
+                <div class="layer-row fade-up">
+                    <div class="layer-num">L5</div>
+                    <div class="layer-title">
+                        <h3>Deep-Tech Intelligence</h3>
+                        <div class="layer-insight">“I explore how physical signals become auditable intelligence.”</div>
+                    </div>
+                    <div class="layer-details">
+                        <p>Aether Signal Intelligence, anomaly detection, industrial vibration, Elastic Health Index, zero-shot validation, physics-informed AI, research-to-product translation.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 03. Selected Systems / Featured Work -->
+    <!-- 03. SELECTED SYSTEMS / WORK -->
     <section class="section" id="work">
         <div class="container">
-            <span class="mono-label gs-reveal">03 // Selected Systems</span>
-            <h2 class="gs-reveal" style="margin-bottom: 3rem;">Featured Work</h2>
+            <span class="mono-label fade-up">03 // Selected Systems</span>
+            <h2 class="fade-up">Featured Work</h2>
             
-            <div class="editorial-grid">
-                
+            <div class="work-grid">
                 <!-- Aether -->
-                <div class="case-card glass-panel case-large gs-reveal">
-                    <div class="case-header">
-                        <h3>Aether Signal Intelligence</h3>
-                        <span class="mono-label mono-highlight">Independent Research / Founder</span>
-                    </div>
-                    <p class="case-summary">Independent deep-tech research and product exploration focused on zero-shot anomaly detection for industrial vibration and reliability data.</p>
-                    
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">Context</span>
-                            <p>Industrial predictive maintenance often depends on historical fault data, labeled failures and asset-specific training. In many real environments, this data is unavailable, incomplete or too expensive to collect.</p>
+                <div class="project-card project-aether fade-up" data-hover="true">
+                    <div class="project-visual vis-aether"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Independent Research / Founder</span>
+                            <h3>Aether Signal Intelligence</h3>
+                            <p class="project-summary">Zero-shot anomaly detection for industrial vibration and reliability data.</p>
                         </div>
-                        <div class="case-block">
-                            <span class="mono-label">What I Did</span>
-                            <p>Developed the technical and strategic narrative around Aether Signal Intelligence, explored validation across public industrial datasets, prepared research-style documentation, built commercial positioning and worked on translating a complex signal-intelligence approach into a product direction.</p>
+                        <div class="project-hover-content">
+                            <p><strong>Strategic Value:</strong> Shows ability to move beyond standard digital work into physics-informed AI, industrial reliability, experimental validation and research-to-market thinking.</p>
+                            <div class="project-tags">
+                                <span class="mono-tag">Physics-informed AI</span>
+                                <span class="mono-tag">Zero-shot</span>
+                                <span class="mono-tag">Signal Intelligence</span>
+                            </div>
                         </div>
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>Aether shows my ability to move beyond standard digital work into physics-informed AI, industrial reliability, experimental validation and research-to-market thinking.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="sys-tags">
-                        <span class="mono-tag">Physics-informed AI</span>
-                        <span class="mono-tag">Signal Intelligence</span>
-                        <span class="mono-tag">Industrial Reliability</span>
-                        <span class="mono-tag">Zero-shot Anomaly Detection</span>
-                        <span class="mono-tag">Elastic Health Index</span>
-                        <span class="mono-tag">Research-to-Product</span>
                     </div>
                 </div>
 
                 <!-- ClickDefense -->
-                <div class="case-card glass-panel case-medium gs-reveal">
-                    <div class="case-header">
-                        <h3>ClickDefense</h3>
-                        <span class="mono-label mono-highlight">Strategy & Digital Growth Specialist</span>
-                    </div>
-                    <p class="case-summary">Worked on digital growth, web presence, analytics, documentation and technical positioning for cybersecurity products.</p>
-                    
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">What I Did</span>
-                            <p>Built and improved product websites, worked with GA4 and Search Console, supported SEO and acquisition analysis, created internal documentation, structured growth planning, contributed to product messaging and helped convert complex cybersecurity capabilities into clearer digital assets.</p>
+                <div class="project-card project-clickdefense fade-up" data-hover="true">
+                    <div class="project-visual vis-clickdefense"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Strategy & Digital Growth</span>
+                            <h3>ClickDefense</h3>
+                            <p class="project-summary">Web presence, analytics, and technical positioning for cybersecurity products.</p>
                         </div>
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>ClickDefense shows my ability to execute across web, analytics, growth, documentation and B2B technology positioning.</p>
+                        <div class="project-hover-content">
+                            <p><strong>Strategic Value:</strong> Demonstrates execution across web, analytics, growth, documentation and B2B technology positioning.</p>
+                            <div class="project-tags">
+                                <span class="mono-tag">Cybersecurity</span>
+                                <span class="mono-tag">Growth</span>
+                                <span class="mono-tag">Web Systems</span>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <div class="sys-tags">
-                        <span class="mono-tag">Cybersecurity</span>
-                        <span class="mono-tag">Growth</span>
-                        <span class="mono-tag">Web Systems</span>
-                        <span class="mono-tag">Product Positioning</span>
                     </div>
                 </div>
 
                 <!-- Chimeneas Amarsa -->
-                <div class="case-card glass-panel case-medium gs-reveal">
-                    <div class="case-header">
-                        <h3>Chimeneas Amarsa</h3>
-                        <span class="mono-label mono-highlight">Business Operations & Digital Transformation</span>
-                    </div>
-                    <p class="case-summary">Supported a traditional family business across website management, product catalog structure, digital visibility, supplier analysis and operational coordination.</p>
-                    
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">Context</span>
-                            <p>Chimeneas Amarsa gave me exposure to the operational reality of a real business: products, suppliers, customers, margins, catalog logic, sales visibility and practical execution.</p>
+                <div class="project-card project-amarsa fade-up" data-hover="true">
+                    <div class="project-visual" style="background: rgba(255,255,255,0.02);"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Business Operations</span>
+                            <h3>Chimeneas Amarsa</h3>
+                            <p class="project-summary">Website management, catalog structure, and operational coordination for a traditional business.</p>
                         </div>
-                        <div class="case-block">
-                            <span class="mono-label">What I Did</span>
-                            <p>Managed and improved the company website, helped organize product and catalog information, supported digital transformation planning, worked around supplier logic and recurring product purchases, and connected digital improvements with real commercial and operational needs.</p>
+                        <div class="project-hover-content">
+                            <p><strong>Strategic Value:</strong> Complements digital profile with grounded business maturity, understanding how real companies sell and operate.</p>
+                            <div class="project-tags">
+                                <span class="mono-tag">Operations</span>
+                                <span class="mono-tag">Transformation</span>
+                            </div>
                         </div>
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>Amarsa complements my digital and tech profile with grounded business maturity. It shows that I understand not only websites and campaigns, but also how a real company sells, operates and makes decisions.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="sys-tags">
-                        <span class="mono-tag">Business Operations</span>
-                        <span class="mono-tag">Digital Transformation</span>
-                        <span class="mono-tag">Supplier Coordination</span>
-                        <span class="mono-tag">Product Catalog</span>
                     </div>
                 </div>
 
                 <!-- SOCDefense -->
-                <div class="case-card glass-panel case-small gs-reveal">
-                    <div class="case-header">
-                        <h3>SOCDefense</h3>
-                        <span class="mono-label mono-highlight">Product Positioning</span>
-                    </div>
-                    <p class="case-summary">Helped position SOCDefense as a NIS2-oriented cybersecurity monitoring platform focused on automated evidence, reporting, visibility and compliance support.</p>
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>Focused the narrative away from a generic “SOC service” and toward operational clarity, automated evidence and compliance-oriented monitoring.</p>
+                <div class="project-card project-small fade-up" data-hover="true">
+                    <div class="project-visual" style="background: rgba(0,229,255,0.02);"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Product Positioning</span>
+                            <h3>SOCDefense</h3>
                         </div>
-                    </div>
-                    <div class="sys-tags">
-                        <span class="mono-tag">NIS2</span>
-                        <span class="mono-tag">Compliance</span>
-                        <span class="mono-tag">Monitoring</span>
+                        <div class="project-hover-content">
+                            <p>NIS2-oriented monitoring and evidence focus.</p>
+                            <div class="project-tags"><span class="mono-tag">NIS2</span></div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- BotDefense -->
-                <div class="case-card glass-panel case-small gs-reveal">
-                    <div class="case-header">
-                        <h3>BotDefense</h3>
-                        <span class="mono-label mono-highlight">Product Positioning</span>
-                    </div>
-                    <p class="case-summary">Positioned an application-layer anti-automation solution designed to reduce non-human automated traffic on critical endpoints (forms, APIs).</p>
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>Clarified BotDefense as a complement to WAF solutions, focused on reducing scraping, fake leads, credential stuffing and analytics contamination.</p>
+                <div class="project-card project-small fade-up" data-hover="true" style="animation-delay: 0.1s;">
+                    <div class="project-visual" style="background: rgba(0,229,255,0.02);"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Product Positioning</span>
+                            <h3>BotDefense</h3>
                         </div>
-                    </div>
-                    <div class="sys-tags">
-                        <span class="mono-tag">Anti-Bot</span>
-                        <span class="mono-tag">Application Layer</span>
+                        <div class="project-hover-content">
+                            <p>Application-layer anti-automation solution.</p>
+                            <div class="project-tags"><span class="mono-tag">Anti-Bot</span></div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- RadioDefense -->
-                <div class="case-card glass-panel case-small gs-reveal">
-                    <div class="case-header">
-                        <h3>RadioDefense</h3>
-                        <span class="mono-label mono-highlight">Product Positioning</span>
-                    </div>
-                    <p class="case-summary">Worked on the digital and commercial presentation of RadioDefense, an “air IDS” for detecting wireless threats across WiFi, Bluetooth, ZigBee and LoRa.</p>
-                    <div class="case-expandable">
-                        <div class="case-block">
-                            <span class="mono-label">Strategic Value</span>
-                            <p>Clarified visibility for IT, OT and Defense environments around wireless threat detection and RF-based anomaly monitoring.</p>
+                <div class="project-card project-small fade-up" data-hover="true" style="animation-delay: 0.2s;">
+                    <div class="project-visual" style="background: rgba(0,229,255,0.02);"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-role">Product Positioning</span>
+                            <h3>RadioDefense</h3>
                         </div>
-                    </div>
-                    <div class="sys-tags">
-                        <span class="mono-tag">RF Security</span>
-                        <span class="mono-tag">Wireless</span>
-                        <span class="mono-tag">IT/OT</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 04. Aether Lab -->
-    <section class="section cinematic-section" id="aether">
-        <div class="container">
-            <span class="mono-label gs-reveal" style="color: rgba(255,255,255,0.5);">04 // Aether Lab</span>
-            <div class="aether-hero gs-reveal">
-                <h2 style="font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 0;">Aether Lab</h2>
-                <span class="aether-subtitle mono-highlight" style="font-family: var(--font-mono); font-size: 1.2rem; display: block; margin-bottom: 2rem;">Zero-shot signal intelligence for industrial reliability.</span>
-                
-                <p style="font-size: 1.25rem; color: var(--text-primary); max-width: 800px;">Aether Signal Intelligence is my independent deep-tech research and product exploration around zero-shot anomaly detection for industrial vibration and reliability data.</p>
-                <p style="max-width: 800px;">It explores how morphology-sensitive representations can detect deviations in elastic signals when historical fault labels are scarce or unavailable. The goal is not just to detect anomalies, but to create an auditable health signal that can be interpreted, thresholded and communicated.</p>
-            </div>
-
-            <div class="aether-visual-container glass-panel gs-reveal">
-                <div class="aether-wave"></div>
-                <div class="aether-spectrogram"></div>
-                <div class="aether-threshold-line"></div>
-                <div class="aether-ehi-indicator">EHI: 0.94 <span class="mono-tag">NOMINAL</span></div>
-                <div class="aether-particles" id="aether-particles"></div>
-            </div>
-
-            <div class="aether-grid gs-reveal">
-                <div class="aether-box">
-                    <span class="mono-label">Core System</span>
-                    <ul class="clean-list">
-                        <li>Frozen morphology-sensitive encoder</li>
-                        <li>Time-frequency signal representation</li>
-                        <li>Nominal-only reference baseline</li>
-                        <li>Mahalanobis scoring</li>
-                        <li>Quantile-based thresholds</li>
-                        <li>Elastic Health Index</li>
-                        <li>Industrial reliability validation</li>
-                    </ul>
-                </div>
-                <div class="aether-box">
-                    <span class="mono-label">Datasets Explored</span>
-                    <ul class="clean-list">
-                        <li>IMS-NASA</li>
-                        <li>CWRU</li>
-                        <li>PRONOSTIA / FEMTO</li>
-                        <li>MIMII</li>
-                        <li>VSB negative control</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 05. Amarsa Operations -->
-    <section class="section" id="amarsa">
-        <div class="container">
-            <span class="mono-label gs-reveal">05 // Amarsa Operations</span>
-            <h2 class="gs-reveal" style="margin-bottom: 2rem;">Real business operations, not just digital theory.</h2>
-            
-            <div class="profile-grid">
-                <div class="profile-text">
-                    <p class="gs-reveal" style="color: var(--text-primary); font-size: 1.2rem;">Chimeneas Amarsa gave me exposure to something many digital profiles do not have early: the operational reality of a real business.</p>
-                    <p class="gs-reveal">Beyond websites and marketing, I worked around product information, catalog structure, supplier logic, digital visibility and practical business coordination. It taught me how digital systems only matter when they improve how a company actually sells, operates and makes decisions.</p>
-                    
-                    <div class="amarsa-responsibilities gs-reveal">
-                        <span class="mono-label" style="display: block; margin-bottom: 1rem;">Responsibilities</span>
-                        <div class="sys-tags">
-                            <span class="mono-tag">Website management</span>
-                            <span class="mono-tag">Product catalog organization</span>
-                            <span class="mono-tag">Supplier/product analysis</span>
-                            <span class="mono-tag">Digital visibility</span>
-                            <span class="mono-tag">Operational coordination</span>
-                            <span class="mono-tag">Traditional business digitalization</span>
-                            <span class="mono-tag">Cost-awareness</span>
-                            <span class="mono-tag">Practical execution</span>
+                        <div class="project-hover-content">
+                            <p>Wireless threat detection for IT/OT.</p>
+                            <div class="project-tags"><span class="mono-tag">RF Security</span></div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="amarsa-flow glass-panel gs-reveal">
-                    <span class="mono-label" style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; display: block; margin-bottom: 1.5rem;">Operational Flow Matrix</span>
-                    <div class="flow-diagram">
-                        <div class="flow-node">Suppliers</div>
-                        <div class="flow-arrow">↓</div>
-                        <div class="flow-node">Products</div>
-                        <div class="flow-arrow">↓</div>
-                        <div class="flow-node">Catalog</div>
-                        <div class="flow-arrow">↓</div>
-                        <div class="flow-node highlight-node">Website</div>
-                        <div class="flow-arrow">↓</div>
-                        <div class="flow-node">Customers</div>
-                        <div class="flow-arrow">↓</div>
-                        <div class="flow-node highlight-node">Business decisions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. AETHER LAB (Cinematic) -->
+    <section class="aether-lab" id="aether">
+        <div class="aether-bg"></div>
+        <div class="container">
+            <span class="mono-label" style="margin-bottom: 2rem; position:relative; z-index:10;">04 // Aether Lab</span>
+            <div class="aether-content">
+                <div class="aether-text">
+                    <h2 class="split-text">Aether Lab</h2>
+                    <span class="subtitle text-cyan fade-up">Zero-shot signal intelligence for industrial reliability.</span>
+                    <p class="fade-up">Aether Signal Intelligence is my independent deep-tech research and product exploration around zero-shot anomaly detection for industrial vibration and reliability data.</p>
+                    <p class="fade-up">It explores how morphology-sensitive representations can detect deviations in elastic signals when historical fault labels are scarce. The goal is to create an auditable health signal that can be interpreted and communicated.</p>
+                </div>
+                <div class="aether-visual fade-up">
+                    <div class="lab-interface">
+                        <div class="lab-top-bar">
+                            <span>SYS.AETHER.VISUALIZER</span>
+                            <span>STATUS: ACTIVE</span>
+                        </div>
+                        <div class="lab-display">
+                            <div class="ehi-score" id="ehi-val">EHI: 0.94</div>
+                            <div id="aether-waveform">
+                                <div class="threshold-line"></div>
+                                <!-- Waveform generated by canvas in JS -->
+                                <canvas id="wave-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%;"></canvas>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 06. ClickDefense / Cybersecurity Systems -->
-    <section class="section" id="clickdefense">
+    <!-- 05 & 06 COMBINED INSIGHTS -->
+    <section class="section" id="insights">
         <div class="container">
-            <span class="mono-label gs-reveal">06 // Cybersecurity Systems</span>
-            <h2 class="gs-reveal" style="margin-bottom: 1rem;">ClickDefense Ecosystem</h2>
-            <p class="gs-reveal" style="margin-bottom: 3rem;">I worked around web presence, positioning, product communication, analytics and growth documentation for a connected cybersecurity product ecosystem.</p>
+            <span class="mono-label fade-up">05 // Operational & Cybersecurity Ecosystem</span>
             
-            <div class="cyber-map gs-reveal">
+            <div class="cyber-ecosystem fade-up" style="margin-top: 3rem;">
+                <h3 style="margin-bottom: 3rem;">Cybersecurity products need clarity before they can scale.</h3>
                 <div class="cyber-nodes">
-                    <div class="cyber-node glass-panel">
-                        <span class="mono-label">BotDefense</span>
-                        <p>Application-layer anti-automation</p>
-                    </div>
-                    <div class="cyber-node glass-panel">
-                        <span class="mono-label">SOCDefense</span>
-                        <p>NIS2-oriented monitoring and evidence</p>
-                    </div>
-                    <div class="cyber-node glass-panel">
-                        <span class="mono-label">RadioDefense</span>
-                        <p>Wireless / RF threat detection</p>
-                    </div>
+                    <div class="c-node">BotDefense</div>
+                    <div class="c-node">SOCDefense</div>
+                    <div class="c-node">RadioDefense</div>
                 </div>
-                
-                <div class="cyber-flow-line">
-                    <span class="mono-label">My Role Connected:</span>
-                    <div class="flow-steps mono-highlight">
-                        Website → Messaging → Analytics → Documentation → Growth Planning → Product Clarity
-                    </div>
+                <div class="c-flow">
+                    Website <span class="c-arrow">→</span> Messaging <span class="c-arrow">→</span> Analytics <span class="c-arrow">→</span> Documentation <span class="c-arrow">→</span> Growth <span class="c-arrow">→</span> Clarity
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 07. Proof Metrics -->
+    <!-- 07. METRICS -->
     <section class="section" id="metrics">
         <div class="container">
-            <span class="mono-label gs-reveal">07 // Proof of Work</span>
-            <h2 class="gs-reveal" style="margin-bottom: 3rem;">System Output</h2>
-            
-            <div class="metrics-dashboard">
-                <div class="metric-card glass-panel gs-reveal">
-                    <div class="metric-value text-gradient">12+</div>
-                    <div class="metric-label">websites built or improved</div>
+            <span class="mono-label fade-up">07 // Proof of Work</span>
+            <div class="metrics-grid fade-up" style="margin-top: 3rem;">
+                <div class="metric-box">
+                    <div class="m-value">12+</div>
+                    <div class="m-label">Websites built</div>
                 </div>
-                <div class="metric-card glass-panel gs-reveal">
-                    <div class="metric-value text-gradient">3</div>
-                    <div class="metric-label">cybersecurity products positioned</div>
+                <div class="metric-box">
+                    <div class="m-value">3</div>
+                    <div class="m-label">Cyber products positioned</div>
                 </div>
-                <div class="metric-card glass-panel gs-reveal">
-                    <div class="metric-value text-gradient">4+</div>
-                    <div class="metric-label">industrial datasets explored</div>
+                <div class="metric-box">
+                    <div class="m-value">4+</div>
+                    <div class="m-label">Industrial datasets</div>
                 </div>
-                <div class="metric-card glass-panel gs-reveal">
-                    <div class="metric-value text-gradient">1</div>
-                    <div class="metric-label">independent deep-tech project</div>
+                <div class="metric-box">
+                    <div class="m-value">1</div>
+                    <div class="m-label">Deep-tech project</div>
                 </div>
-                <div class="metric-card glass-panel gs-reveal" style="grid-column: span 2;">
-                    <div class="metric-value text-gradient" style="font-size: 2rem;">Multiple</div>
-                    <div class="metric-label">dashboards and handover systems created</div>
+                <div class="metric-box wide">
+                    <div class="m-value">Multiple</div>
+                    <div class="m-label">Dashboards & handover systems</div>
                 </div>
-                <div class="metric-card glass-panel gs-reveal" style="grid-column: span 2;">
-                    <div class="metric-value text-gradient" style="font-size: 2rem;">Spain ↔ Switzerland</div>
-                    <div class="metric-label">international profile</div>
+                <div class="metric-box wide">
+                    <div class="m-value text-cyan">ESP ↔ CHE</div>
+                    <div class="m-label">International profile</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 08. Skill Constellation -->
+    <!-- 08. SKILL CONSTELLATION -->
     <section class="section" id="stack">
         <div class="container">
-            <span class="mono-label gs-reveal">08 // Skill Constellation</span>
-            <h2 class="gs-reveal" style="margin-bottom: 3rem;">Technical & Strategic Tooling</h2>
+            <span class="mono-label fade-up">08 // Skill Constellation</span>
+            <h2 class="split-text" style="margin-top: 1rem;">Technical & Strategic Tooling</h2>
             
-            <div class="constellation-grid">
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Web Systems</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">Next.js</span> <span class="mono-tag">React</span> <span class="mono-tag">TypeScript</span> <span class="mono-tag">JavaScript</span> <span class="mono-tag">HTML</span> <span class="mono-tag">CSS</span> <span class="mono-tag">PHP</span> <span class="mono-tag">GitHub</span> <span class="mono-tag">Vercel</span> <span class="mono-tag">Resend</span> <span class="mono-tag">reCAPTCHA</span> <span class="mono-tag">Cookie Consent</span> <span class="mono-tag">Multilingual Websites</span> <span class="mono-tag">SEO Foundations</span>
+            <div class="skills-network fade-up">
+                <div class="skill-cluster">
+                    <h4>Web Systems</h4>
+                    <div class="skill-list">
+                        <span class="mono-tag">Next.js</span> <span class="mono-tag">React</span> <span class="mono-tag">TypeScript</span> <span class="mono-tag">Vercel</span> <span class="mono-tag">SEO Foundations</span>
                     </div>
                 </div>
-
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Growth Intelligence</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">GA4</span> <span class="mono-tag">Google Search Console</span> <span class="mono-tag">SEO</span> <span class="mono-tag">Acquisition Analysis</span> <span class="mono-tag">Conversion Tracking</span> <span class="mono-tag">Landing Page Optimization</span> <span class="mono-tag">Funnels</span> <span class="mono-tag">Channel Performance</span> <span class="mono-tag">Notion Dashboards</span> <span class="mono-tag">Email Campaigns</span> <span class="mono-tag">Acumbamail</span> <span class="mono-tag">Buffer</span>
+                <div class="skill-cluster">
+                    <h4>Growth Intelligence</h4>
+                    <div class="skill-list">
+                        <span class="mono-tag">GA4</span> <span class="mono-tag">Search Console</span> <span class="mono-tag">Acquisition Analysis</span> <span class="mono-tag">Funnels</span>
                     </div>
                 </div>
-
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Product Strategy</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">B2B Messaging</span> <span class="mono-tag">Technical Storytelling</span> <span class="mono-tag">Sales Decks</span> <span class="mono-tag">One-Pagers</span> <span class="mono-tag">ICP Definition</span> <span class="mono-tag">Go-to-Market Thinking</span> <span class="mono-tag">Cybersecurity Communication</span> <span class="mono-tag">Compliance Narratives</span> <span class="mono-tag">Startup Strategy</span> <span class="mono-tag">Venture Capital Interest</span>
+                <div class="skill-cluster">
+                    <h4>Product Strategy</h4>
+                    <div class="skill-list">
+                        <span class="mono-tag">B2B Messaging</span> <span class="mono-tag">Technical Storytelling</span> <span class="mono-tag">ICP Definition</span> <span class="mono-tag">Compliance</span>
                     </div>
                 </div>
-
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Deep-Tech Research</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">Signal Intelligence</span> <span class="mono-tag">Anomaly Detection</span> <span class="mono-tag">Industrial Vibration</span> <span class="mono-tag">Time-Frequency Analysis</span> <span class="mono-tag">Physics-informed AI</span> <span class="mono-tag">Experimental Design</span> <span class="mono-tag">Dataset Validation</span> <span class="mono-tag">Technical Reports</span> <span class="mono-tag">Research Writing</span>
+                <div class="skill-cluster">
+                    <h4>Deep-Tech Research</h4>
+                    <div class="skill-list">
+                        <span class="mono-tag">Signal Intelligence</span> <span class="mono-tag">Anomaly Detection</span> <span class="mono-tag">Physics-informed AI</span>
                     </div>
                 </div>
-
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Business Operations</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">Supplier Analysis</span> <span class="mono-tag">Product Catalog Logic</span> <span class="mono-tag">Traditional Business Digitalization</span> <span class="mono-tag">Operational Coordination</span> <span class="mono-tag">Customer-facing Business</span> <span class="mono-tag">Cost Awareness</span> <span class="mono-tag">Practical Execution</span> <span class="mono-tag">Internal Documentation</span>
-                    </div>
-                </div>
-
-                <div class="constellation-cluster glass-panel gs-reveal">
-                    <span class="mono-label">Design & Communication</span>
-                    <div class="sys-tags">
-                        <span class="mono-tag">Figma</span> <span class="mono-tag">Canva</span> <span class="mono-tag">Gamma</span> <span class="mono-tag">v0</span> <span class="mono-tag">UX Writing</span> <span class="mono-tag">Visual Storytelling</span> <span class="mono-tag">Executive Summaries</span> <span class="mono-tag">LinkedIn Content</span> <span class="mono-tag">Documentation</span>
+                <div class="skill-cluster">
+                    <h4>Business Operations</h4>
+                    <div class="skill-list">
+                        <span class="mono-tag">Supplier Analysis</span> <span class="mono-tag">Catalog Logic</span> <span class="mono-tag">Cost Awareness</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 09. Timeline -->
+    <!-- 09. TIMELINE -->
     <section class="section" id="timeline">
         <div class="container">
-            <span class="mono-label gs-reveal">09 // Signal Timeline</span>
-            <h2 class="gs-reveal" style="margin-bottom: 3rem;">Trajectory</h2>
-            
-            <div class="timeline-dynamic">
-                <div class="timeline-node gs-reveal">
-                    <div class="node-pulse"></div>
-                    <span class="mono-label mono-highlight">2026</span>
-                    <p>Moving between Spain and Switzerland. Seeking international opportunities in Basel / Switzerland around growth, digital strategy, startups, events, technology, innovation and deep-tech ecosystems.</p>
+            <span class="mono-label fade-up">09 // Signal Timeline</span>
+            <div class="timeline-container fade-up">
+                <div class="timeline-item">
+                    <div class="t-dot active"></div>
+                    <span class="t-year text-cyan">2026</span>
+                    <p class="t-desc">Moving between Spain and Switzerland. Seeking international opportunities in Basel / Switzerland around growth, digital strategy, startups, technology, and deep-tech ecosystems.</p>
                 </div>
-                <div class="timeline-node gs-reveal">
-                    <div class="node-dot"></div>
-                    <span class="mono-label">2025–2026</span>
-                    <p>Developed Aether Signal Intelligence. Explored physics-informed AI, signal intelligence and industrial reliability. Prepared research-style documentation, technical validation and commercial exploration.</p>
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <span class="t-year">2025–2026</span>
+                    <p class="t-desc">Developed Aether Signal Intelligence. Explored physics-informed AI, signal intelligence and industrial reliability. Prepared technical validation and commercial exploration.</p>
                 </div>
-                <div class="timeline-node gs-reveal">
-                    <div class="node-dot"></div>
-                    <span class="mono-label">2025</span>
-                    <p>Joined ClickDefense. Worked on cybersecurity product websites, growth systems, analytics and product positioning. Built and improved digital assets for BotDefense, SOCDefense and RadioDefense.</p>
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <span class="t-year">2025</span>
+                    <p class="t-desc">Joined ClickDefense. Worked on cybersecurity product websites, growth systems, analytics and product positioning for BotDefense, SOCDefense and RadioDefense.</p>
                 </div>
-                <div class="timeline-node gs-reveal">
-                    <div class="node-dot"></div>
-                    <span class="mono-label">2024</span>
-                    <p>Built web and digital foundations through DAW and business projects. Developed practical skills in web development, design and deployment.</p>
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <span class="t-year">2024</span>
+                    <p class="t-desc">Built web and digital foundations. Developed practical skills in web development, design and deployment.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 10. Thinking Principles -->
-    <section class="section" id="principles">
-        <div class="container text-center" style="max-width: 800px; margin: 0 auto;">
-            <span class="mono-label gs-reveal">10 // Thinking Principles</span>
-            <h2 class="gs-reveal" style="margin: 2rem 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1;">How I think</h2>
-            
-            <div class="principles-text gs-reveal" style="text-align: left; background: var(--bg-panel); padding: 3rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                <p style="color: var(--text-primary); font-size: 1.25rem;">I’m interested in people who can move between layers.</p>
-                
-                <ul class="clean-list" style="margin: 2rem 0; color: var(--text-secondary);">
-                    <li><strong style="color: var(--text-primary);">The technical layer:</strong> understanding how a product works.</li>
-                    <li><strong style="color: var(--text-primary);">The narrative layer:</strong> explaining why it matters.</li>
-                    <li><strong style="color: var(--text-primary);">The growth layer:</strong> making sure the right people discover it.</li>
-                    <li><strong style="color: var(--text-primary);">The operational layer:</strong> understanding how the business actually works.</li>
-                    <li><strong style="color: var(--text-primary);">The strategic layer:</strong> connecting it to a market, a use case and a business model.</li>
-                </ul>
-                
-                <p style="color: var(--text-primary); font-size: 1.25rem; font-weight: 500;">Most technology does not fail because it lacks complexity. It fails because people cannot understand it, trust it or adopt it.</p>
-                <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.9rem; margin-top: 1rem;">> That is where I like to work.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 11. Contact -->
-    <section class="section" id="contact" style="border-bottom: none; padding-bottom: 8rem;">
+    <!-- 10. THINKING PRINCIPLES -->
+    <section class="manifesto-section" id="principles">
         <div class="container">
-            <div class="glass-panel gs-reveal" style="padding: 5rem 2rem; text-align: center; max-width: 700px; margin: 0 auto; position: relative; overflow: hidden;">
-                <div class="bg-gradient bg-gradient-2" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.5;"></div>
-                <span class="mono-label" style="position: relative; z-index: 2;">11 // System Exit</span>
-                <h2 style="margin: 1.5rem 0 2.5rem 0; position: relative; z-index: 2;">Let’s build something technically serious and commercially useful.</h2>
-                
-                <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem; position: relative; z-index: 2; flex-wrap: wrap;">
-                    <a href="mailto:contact@josesanchez.com" class="cmd-btn btn-magnetic" style="background: var(--text-primary); color: var(--bg-deep); border-color: var(--text-primary);">Initialize Contact</a>
-                    <a href="#" class="cmd-btn btn-magnetic">LinkedIn</a>
-                    <a href="#" class="cmd-btn btn-magnetic">GitHub</a>
+            <span class="mono-label fade-up" style="margin-bottom: 3rem;">10 // Thinking Principles</span>
+            <div class="manifesto-text split-text">
+                Most technology does not fail because it lacks complexity. <br>
+                <span>It fails because people cannot understand it, trust it, or adopt it.</span> <br>
+                That is where I work.
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CONTACT -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-panel fade-up">
+                <div class="contact-bg-wave"></div>
+                <span class="mono-label" style="position:relative; z-index:2; margin-bottom: 2rem;">11 // System Ready</span>
+                <h2 class="split-text">Let’s build something technically serious and commercially useful.</h2>
+                <div class="contact-actions fade-up" style="animation-delay: 0.3s;">
+                    <a href="mailto:contact@josesanchez.com" class="cmd-btn cmd-btn-primary" data-hover="true">Initialize Contact</a>
+                    <a href="#" class="cmd-btn" data-hover="true">LinkedIn</a>
+                    <a href="#" class="cmd-btn" data-hover="true">GitHub</a>
                 </div>
-                
-                <div class="id-row" style="position: relative; z-index: 2; align-items: center;">
-                    <span class="id-label">Location</span>
-                    <span class="id-value mono-highlight" style="font-family: var(--font-mono); font-size: 0.85rem;">Spain / Switzerland</span>
-                    <span class="id-value" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Available for Basel / Switzerland opportunities</span>
+                <div style="margin-top: 3rem; position:relative; z-index:2;">
+                    <span class="mono-label text-cyan">Available for Basel / Switzerland</span>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- GSAP & Lenis -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom Scripts -->
     <script src="scripts/animations.js"></script>
     <script src="scripts/main.js"></script>
 </body>
