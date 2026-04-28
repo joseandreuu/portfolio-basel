@@ -8,6 +8,7 @@ class OrbitalSystem {
         
         this.ctx = this.canvas.getContext('2d');
         
+        
         // 5 Nodes: Strategy (Center) + 4/5 Orbiting
         this.nodes = [
             { id: 'strategy', label: 'Product Strategy', desc: 'Central positioning & narrative', x: 0, y: 0, radius: 0, angle: 0, speed: 0, isCenter: true },
